@@ -1,11 +1,14 @@
 "use client";
 
+import { Suspense } from "react";
+
 import Counter from "@/components/playground/Counter";
 import ControlledInput from "@/components/playground/ControlledInput";
 import Timer from "@/components/playground/Timer";
 import ApiExample from "@/components/playground/ApiExample";
 import SearchExample from "@/components/playground/SearchExample";
 import MultiSearchExample from "@/components/playground/MultiSearchExample";
+import LoadingState from "@/components/LoadingState";
 
 export default function PlaygroundPage() {
   return (
@@ -23,8 +26,13 @@ export default function PlaygroundPage() {
 
         <ApiExample />
 
-        <SearchExample />
-        <MultiSearchExample />
+        <Suspense fallback={<LoadingState />}>
+          <SearchExample />
+        </Suspense>
+
+        <Suspense fallback={<LoadingState />}>
+          <MultiSearchExample />
+        </Suspense>
       </div>
     </main>
   );
